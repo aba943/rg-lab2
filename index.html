@@ -8,105 +8,12 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Dark Mode Script (before Tailwind) -->
-    <script>
-        // Detectar preferencia del sistema y aplicar modo oscuro por defecto
-        if (localStorage.getItem('theme') === 'light' || 
-            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: light)').matches === false)) {
-            document.documentElement.classList.add('dark');
-        }
-    </script>
-    
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        // Colores por tipo de Pokémon
-                        'pokemon-normal': '#A8A878',
-                        'pokemon-fire': '#F08030',
-                        'pokemon-water': '#6890F0',
-                        'pokemon-grass': '#78C850',
-                        'pokemon-electric': '#F8D030',
-                        'pokemon-ice': '#98D8D8',
-                        'pokemon-fighting': '#C03028',
-                        'pokemon-poison': '#A040A0',
-                        'pokemon-ground': '#E0C068',
-                        'pokemon-flying': '#A890F0',
-                        'pokemon-psychic': '#F85888',
-                        'pokemon-bug': '#A8B820',
-                        'pokemon-rock': '#B8A038',
-                        'pokemon-ghost': '#705898',
-                        'pokemon-dragon': '#7038F8',
-                        'pokemon-dark': '#705848',
-                        'pokemon-steel': '#B8B8D0',
-                        'pokemon-fairy': '#EE99AC',
-                    },
-                    animation: {
-                        'spin-slow': 'spin 2s linear infinite',
-                        'bounce-gentle': 'bounce 2s ease-in-out infinite',
-                        'pulse-glow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(10px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                    }
-                }
-            }
-        }
-    </script>
-    
     <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <style>
-        * {
-            transition: background-color 0.2s ease;
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-        
-        .pokemon-type-badge {
-            @apply inline-block px-3 py-1 rounded-full text-white text-xs font-bold uppercase tracking-wider;
-        }
-        
-        .stat-bar {
-            @apply bg-gray-300 dark:bg-gray-700 rounded-full h-2 overflow-hidden;
-        }
-        
-        .stat-bar-fill {
-            @apply h-full bg-gradient-to-r from-green-400 to-blue-500 rounded-full transition-all duration-500 ease-out;
-        }
-        
-        .battle-animation {
-            animation: battlePulse 0.5s ease-out;
-        }
-        
-        @keyframes battlePulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        .hp-bar {
-            @apply bg-red-500 rounded-full h-4 transition-all duration-300;
-        }
-        
-        .typing-animation {
-            animation: typeMessage 0.03s steps(1);
-        }
-        
-        @keyframes typeMessage {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-    </style>
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/tailwind-config.css">
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-200">
     <!-- Contenedor principal de la aplicación -->
@@ -114,7 +21,7 @@
         <!-- Header con navegación -->
         <header class="bg-gradient-to-r from-red-500 to-yellow-500 dark:from-red-700 dark:to-yellow-700 text-white shadow-lg">
             <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-                <div class="flex items-center gap-2 cursor-pointer" onclick="app.router.navigate('/')">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.app.router.navigate('/')">
                     <i class="fas fa-gamepad text-2xl"></i>
                     <h1 class="text-2xl font-bold">Pokémon SPA</h1>
                 </div>
@@ -137,14 +44,14 @@
             
             <!-- Mobile Navigation -->
             <div class="md:hidden flex gap-2 px-4 pb-2">
-                <a href="#/" class="flex-1 text-center py-2 rounded hover:bg-white hover:bg-opacity-20">Inicio</a>
-                <a href="#/#/pokedex" class="flex-1 text-center py-2 rounded hover:bg-white hover:bg-opacity-20">Pokédex</a>
-                <a href="#/#/battle" class="flex-1 text-center py-2 rounded hover:bg-white hover:bg-opacity-20">Batalla</a>
+                <a href="#/" class="flex-1 text-center py-2 rounded hover:bg-white hover:bg-opacity-20 text-sm">Inicio</a>
+                <a href="#/pokedex" class="flex-1 text-center py-2 rounded hover:bg-white hover:bg-opacity-20 text-sm">Pokédex</a>
+                <a href="#/battle" class="flex-1 text-center py-2 rounded hover:bg-white hover:bg-opacity-20 text-sm">Batalla</a>
             </div>
         </header>
         
         <!-- Contenedor de contenido dinámico -->
-        <main id="content" class="flex-1 max-w-7xl mx-auto w-full">
+        <main id="content" class="flex-1 max-w-7xl mx-auto w-full px-4 py-8">
             <!-- Las vistas se renderizarán aquí -->
         </main>
         
