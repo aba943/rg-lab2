@@ -1,0 +1,64 @@
+/* Configuración de Tailwind personalizada */
+
+@layer components {
+    /* Colores por tipo de Pokémon */
+    .type-normal { @apply bg-[#A8A878] text-white; }
+    .type-fire { @apply bg-[#F08030] text-white; }
+    .type-water { @apply bg-[#6890F0] text-white; }
+    .type-grass { @apply bg-[#78C850] text-white; }
+    .type-electric { @apply bg-[#F8D030] text-gray-900; }
+    .type-ice { @apply bg-[#98D8D8] text-white; }
+    .type-fighting { @apply bg-[#C03028] text-white; }
+    .type-poison { @apply bg-[#A040A0] text-white; }
+    .type-ground { @apply bg-[#E0C068] text-gray-900; }
+    .type-flying { @apply bg-[#A890F0] text-white; }
+    .type-psychic { @apply bg-[#F85888] text-white; }
+    .type-bug { @apply bg-[#A8B820] text-white; }
+    .type-rock { @apply bg-[#B8A038] text-white; }
+    .type-ghost { @apply bg-[#705898] text-white; }
+    .type-dragon { @apply bg-[#7038F8] text-white; }
+    .type-dark { @apply bg-[#705848] text-white; }
+    .type-steel { @apply bg-[#B8B8D0] text-gray-900; }
+    .type-fairy { @apply bg-[#EE99AC] text-white; }
+
+    /* Botones personalizados */
+    .btn-primary {
+        @apply px-6 py-2 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-2 bg-gray-300 dark:bg-gray-600 text-gray-900 dark:text-white rounded-lg font-semibold hover:bg-gray-400 dark:hover:bg-gray-500 transition;
+    }
+
+    .btn-danger {
+        @apply px-6 py-2 bg-red-500 text-white rounded-lg font-semibold hover:bg-red-600 transition;
+    }
+
+    .btn-success {
+        @apply px-6 py-2 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition;
+    }
+
+    /* Cards */
+    .card {
+        @apply bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition hover:shadow-lg;
+    }
+
+    .card-lg {
+        @apply bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 transition;
+    }
+
+    /* Inputs */
+    .input-field {
+        @apply w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500;
+    }
+
+    /* Grid responsiva */
+    .grid-pokemon {
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+        @apply animate-pulse bg-gray-300 dark:bg-gray-700 rounded;
+    }
+}
